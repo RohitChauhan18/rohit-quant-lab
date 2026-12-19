@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="790" viewBox="0 0 1080 790" font-family="Segoe UI, Arial, sans-serif">
+<title>System architecture</title>
+<rect x="0" y="0" width="1080" height="790" rx="0" fill="#0a1220" stroke="#0a1220" stroke-width="1.5"/>
+<text x="38" y="46" fill="#f0f6ff" font-size="29" font-weight="700" text-anchor="start">System architecture</text>
+<text x="1040" y="43" fill="#85b6ff" font-size="16" font-weight="700" text-anchor="end">QUANT LAB   /   01</text>
+<rect x="36" y="75" width="1008" height="116" rx="13" fill="#112638" stroke="#306863" stroke-width="1.5"/>
+<text x="58" y="106" fill="#5de2c1" font-size="16" font-weight="700" text-anchor="start">BROWSER</text>
+<text x="58" y="144" fill="#f0f6ff" font-size="24" font-weight="700" text-anchor="start">Dashboard</text>
+<text x="58" y="170" fill="#b1c3da" font-size="18" font-weight="400" text-anchor="start">Charts + backtests</text>
+<path d="M319 101v65" fill="none" stroke="#395464" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="344" y="135" fill="#f0f6ff" font-size="22" font-weight="600" text-anchor="start">Local analytics</text>
+<text x="344" y="163" fill="#b1c3da" font-size="18" font-weight="400" text-anchor="start">CSV stays in this tab</text>
+<path d="M674 101v65" fill="none" stroke="#395464" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="699" y="135" fill="#f0f6ff" font-size="22" font-weight="600" text-anchor="start">Guest watchlist</text>
+<text x="699" y="163" fill="#b1c3da" font-size="18" font-weight="400" text-anchor="start">Browser storage</text>
+<text x="1021" y="104" fill="#5de2c1" font-size="17" font-weight="600" text-anchor="end">GitHub Pages runs this layer only</text>
+<path d="M540 191V244" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M534 240h12l-6 10Z" fill="#85b6ff"/>
+<text x="556" y="227" fill="#85b6ff" font-size="18" font-weight="600" text-anchor="start">Same-origin HTTP / JSON</text>
+<rect x="36" y="250" width="1008" height="246" rx="13" fill="#0f1e34" stroke="#405b83" stroke-width="1.5"/>
+<text x="58" y="287" fill="#f0f6ff" font-size="24" font-weight="700" text-anchor="start">FastAPI</text>
+<text x="1020" y="285" fill="#b1c3da" font-size="18" font-weight="500" text-anchor="end">One Python service  ·  Local or Docker Compose</text>
+<path d="M58 305H1020" fill="none" stroke="#334760" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="58" y="326" width="298" height="112" rx="13" fill="#142438" stroke="#85b6ff" stroke-width="1.5"/>
+<text x="207.0" y="359" fill="#85b6ff" font-size="22" font-weight="700" text-anchor="middle">Accounts</text>
+<text x="207.0" y="390" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Sign-in and sessions</text>
+<text x="207.0" y="415" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Saved watchlists</text>
+<rect x="391" y="326" width="298" height="112" rx="13" fill="#142438" stroke="#85b6ff" stroke-width="1.5"/>
+<text x="540.0" y="359" fill="#85b6ff" font-size="22" font-weight="700" text-anchor="middle">Forecast API</text>
+<text x="540.0" y="390" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">15 nearest neighbors</text>
+<text x="540.0" y="415" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Walk-forward backtest</text>
+<rect x="724" y="326" width="298" height="112" rx="13" fill="#142438" stroke="#85b6ff" stroke-width="1.5"/>
+<text x="873.0" y="359" fill="#85b6ff" font-size="22" font-weight="700" text-anchor="middle">Research graph</text>
+<text x="873.0" y="390" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">LangGraph routing</text>
+<text x="873.0" y="415" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Analysis and reports</text>
+<path d="M207 438V467H798V438" fill="none" stroke="#5de2c1" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M540 438V596" fill="none" stroke="#5de2c1" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M534 592h12l-6 10Z" fill="#5de2c1"/>
+<text x="554" y="551" fill="#5de2c1" font-size="18" font-weight="600" text-anchor="start">SQLAlchemy</text>
+<path d="M457 438V459 M457 475V518H207" fill="none" stroke="#ffcc80" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M207 518V596" fill="none" stroke="#ffcc80" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M201 592h12l-6 10Z" fill="#ffcc80"/>
+<text x="222" y="563" fill="#ffcc80" font-size="17" font-weight="600" text-anchor="start">Forecasts only</text>
+<path d="M873 438V596" fill="none" stroke="#c3acff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M867 592h12l-6 10Z" fill="#c3acff"/>
+<text x="888" y="563" fill="#c3acff" font-size="17" font-weight="600" text-anchor="start">Intent only</text>
+<rect x="48" y="602" width="318" height="112" rx="13" fill="#142438" stroke="#ffcc80" stroke-width="1.5"/>
+<text x="207.0" y="635" fill="#ffcc80" font-size="22" font-weight="700" text-anchor="middle">Redis</text>
+<text x="207.0" y="666" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Snapshot-keyed cache</text>
+<text x="207.0" y="691" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">One-hour expiry</text>
+<rect x="381" y="602" width="318" height="112" rx="13" fill="#142438" stroke="#5de2c1" stroke-width="1.5"/>
+<text x="540.0" y="635" fill="#5de2c1" font-size="22" font-weight="700" text-anchor="middle">PostgreSQL or SQLite</text>
+<text x="540.0" y="666" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Price series and accounts</text>
+<text x="540.0" y="691" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Sessions and watchlists</text>
+<rect x="714" y="602" width="318" height="112" rx="13" fill="#142438" stroke="#c3acff" stroke-width="1.5"/>
+<text x="873.0" y="635" fill="#c3acff" font-size="22" font-weight="700" text-anchor="middle">Ollama / Qwen</text>
+<text x="873.0" y="666" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Local question classifier</text>
+<text x="873.0" y="691" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Keyword fallback</text>
+<path d="M48 754h46" fill="none" stroke="#5de2c1" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="106" y="760" fill="#b1c3da" font-size="17" font-weight="400" text-anchor="start">Shared database access</text>
+<path d="M364 754h46" fill="none" stroke="#ffcc80" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="422" y="760" fill="#b1c3da" font-size="17" font-weight="400" text-anchor="start">Optional dependency</text>
+<text x="1030" y="760" fill="#b1c3da" font-size="17" font-weight="400" text-anchor="end">22 simulated series · No market feed</text>
+</svg>

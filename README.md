@@ -4,7 +4,25 @@
 
 Explore 22 fictional price series, compare risk, and see how a simple forecasting model performs against two baselines. Every bundled price is generated offline. The application has no exchange connection, live quotes or order execution.
 
-**[Open the browser demo](https://rohitchauhan18.github.io/rohit-quant-lab/)** · [Run locally](#run-locally) · [Docker Compose](#docker-compose) · [Architecture](#architecture) · [Tests](#tests)
+**[Open the browser demo](https://rohitchauhan18.github.io/rohit-quant-lab/)** · [High-level design](docs/architecture.md) · [Run locally](#run-locally) · [Docker Compose](#docker-compose) · [Tests](#tests)
+
+## Architecture
+
+The full app is a **modular monolith**. One FastAPI service handles accounts, forecasts and research. PostgreSQL stores durable state in Docker Compose. Redis caches repeat forecasts. The browser can run independently, which keeps CSV imports local and makes the public demo possible.
+
+[![High-level design showing browser, FastAPI, SQL storage, Redis and local Qwen](docs/architecture.png)](docs/architecture.svg)
+
+**[Read the high-level design](docs/architecture.md)** · [Full-size diagram](docs/architecture.svg) · [Forecast sequence](docs/architecture.md#forecast-cache) · [Failure handling](docs/architecture.md#failure-handling) · [Scaling decisions](docs/architecture.md#scaling-decisions)
+
+### Research workflow
+
+LangGraph coordinates a fixed set of calculations. Optional Qwen inference classifies the question. Python resolves symbols, runs selected calculations and joins them into an evidence-linked report. The model has no tool-calling or delegation loop.
+
+[![A two-instrument comparison flowing through technical, risk and forecast calculations](docs/research-flow.png)](docs/research-flow.svg)
+
+[Trace a request through the implementation](docs/architecture.md#research-request) · [Review the Python graph](agents.py)
+
+## Dashboard
 
 ![Full local dashboard with a simulated price chart, backtest, market explorer and LangGraph assistant](docs/dashboard.png)
 
@@ -74,38 +92,7 @@ docker compose up --build -d
 
 Open [the Compose dashboard](http://127.0.0.1:8776/) and check [service health](http://127.0.0.1:8776/api/health). Expect `postgresql`, `connected` and 22 instruments. Only the API port is published, on loopback. Run `docker compose logs api` for startup errors. Run `docker compose down` to stop the stack while retaining the database volume.
 
-## Architecture
-
-```mermaid
-flowchart TD
-    G[Seeded Python generator] --> F[Simulated OHLC fixtures]
-    F --> UI[Browser dashboard]
-    CSV[Local CSV] --> JS[Browser analytics]
-    UI <--> JS
-    UI -->|Same origin| API[FastAPI]
-    F -->|Seed on startup| DB[(SQLite or PostgreSQL)]
-    API <--> DB
-    API --> AUTH[Sessions and watchlists]
-    AUTH --> DB
-    API --> KNN[Forecast service]
-    KNN <--> R[(Optional Redis)]
-    API --> ROUTE[LangGraph router]
-    ROUTE -. Optional intent classification .-> Q[Local Ollama]
-    ROUTE --> T[Technical indicators]
-    ROUTE --> V[Risk metrics]
-    ROUTE --> P[Forecast and backtest]
-    T --> REPORT[Report with source rows]
-    V --> REPORT
-    P --> REPORT
-    REPORT --> UI
-```
-
-- **Data path.** The server hashes the generated fixture and stores each series under that snapshot. Redis keys include the snapshot, symbol and horizon. Forecasts expire after one hour. On a cache failure the API recalculates the result.
-- **Research path.** The router resolves supported symbols and selects tasks. Independent graph nodes calculate technical indicators, volatility, drawdown and forecasts. The report ranks instruments only when the recent dates match.
-- **Browser fallback.** JavaScript can run the same forecast without the server. Imported files never enter the API. Use a single CSV with Date and Close columns, 100–5,000 unique ISO dates and positive closes. Only import data you are authorized to process.
-- **Accounts.** Passwords use Argon2id. The database stores digests of random session tokens. Cookies are HttpOnly and SameSite Strict, sessions expire after eight hours, and logout revokes the token. The local prototype has no password reset or email verification.
-
-### Configuration
+## Configuration
 
 | Variable | Default | Purpose |
 | --- | --- | --- |

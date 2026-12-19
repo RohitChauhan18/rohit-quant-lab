@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="816" viewBox="0 0 1080 816" font-family="Segoe UI, Arial, sans-serif">
+<title>Research request flow</title>
+<rect x="0" y="0" width="1080" height="816" rx="0" fill="#0a1220" stroke="#0a1220" stroke-width="1.5"/>
+<text x="38" y="46" fill="#f0f6ff" font-size="29" font-weight="700" text-anchor="start">Research request flow</text>
+<text x="1040" y="43" fill="#85b6ff" font-size="16" font-weight="700" text-anchor="end">QUANT LAB   /   02</text>
+<rect x="40" y="74" width="1000" height="81" rx="13" fill="#11263a" stroke="#345679" stroke-width="1.5"/>
+<text x="62" y="106" fill="#85b6ff" font-size="18" font-weight="700" text-anchor="start">POST /api/research</text>
+<text x="62" y="136" fill="#f0f6ff" font-size="21" font-weight="600" text-anchor="start">“Compare CED-X and ORB-X on risk and forecast for 5 sessions.”</text>
+<path d="M405 155V187" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M399 183h12l-6 10Z" fill="#85b6ff"/>
+<rect x="40" y="193" width="730" height="111" rx="13" fill="#142338" stroke="#364e6c" stroke-width="1.5"/>
+<text x="61" y="225" fill="#85b6ff" font-size="22" font-weight="700" text-anchor="start">1    Validate and route</text>
+<text x="61" y="257" fill="#f0f6ff" font-size="19" font-weight="400" text-anchor="start">Resolve symbols, horizon and requested tasks.</text>
+<text x="61" y="284" fill="#f0f6ff" font-size="19" font-weight="400" text-anchor="start">Check the request against supported tasks and limits.</text>
+<path d="M770 248H811" fill="none" stroke="#c3acff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="811" y="193" width="229" height="112" rx="13" fill="#142438" stroke="#c3acff" stroke-width="1.5"/>
+<text x="925.5" y="226" fill="#c3acff" font-size="22" font-weight="700" text-anchor="middle">Local Qwen</text>
+<text x="925.5" y="257" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Optional label</text>
+<text x="925.5" y="282" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">No price arithmetic</text>
+<path d="M405 304V338" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M399 334h12l-6 10Z" fill="#85b6ff"/>
+<rect x="40" y="344" width="1000" height="80" rx="13" fill="#112739" stroke="#337a72" stroke-width="1.5"/>
+<text x="61" y="375" fill="#5de2c1" font-size="22" font-weight="700" text-anchor="start">2    Load the same snapshot</text>
+<text x="61" y="404" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="start">Fetch one series per symbol from SQL. Each node receives the same request state.</text>
+<path d="M540 424V452M200 452H880" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M200 452V476" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M194 472h12l-6 10Z" fill="#85b6ff"/>
+<rect x="45" y="482" width="310" height="112" rx="13" fill="#142438" stroke="#85b6ff" stroke-width="1.5"/>
+<text x="200.0" y="515" fill="#85b6ff" font-size="22" font-weight="700" text-anchor="middle">Technical</text>
+<text x="200.0" y="546" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">20-session return</text>
+<text x="200.0" y="571" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">RSI, MACD and bands</text>
+<path d="M200 594V623" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M540 452V476" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M534 472h12l-6 10Z" fill="#85b6ff"/>
+<rect x="385" y="482" width="310" height="112" rx="13" fill="#142438" stroke="#85b6ff" stroke-width="1.5"/>
+<text x="540.0" y="515" fill="#85b6ff" font-size="22" font-weight="700" text-anchor="middle">Risk</text>
+<text x="540.0" y="546" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Daily volatility</text>
+<text x="540.0" y="571" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Maximum drawdown</text>
+<path d="M540 594V623" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M880 452V476" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M874 472h12l-6 10Z" fill="#85b6ff"/>
+<rect x="725" y="482" width="310" height="112" rx="13" fill="#142438" stroke="#85b6ff" stroke-width="1.5"/>
+<text x="880.0" y="515" fill="#85b6ff" font-size="22" font-weight="700" text-anchor="middle">Forecast</text>
+<text x="880.0" y="546" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Neighbor returns</text>
+<text x="880.0" y="571" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="middle">Baseline comparison</text>
+<path d="M880 594V623" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M200 623H880" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M540 623V653" fill="none" stroke="#85b6ff" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="none"/>
+<path d="M534 649h12l-6 10Z" fill="#85b6ff"/>
+<rect x="40" y="659" width="1000" height="114" rx="13" fill="#112739" stroke="#337a72" stroke-width="1.5"/>
+<text x="61" y="694" fill="#5de2c1" font-size="22" font-weight="700" text-anchor="start">3    Join results and return evidence</text>
+<text x="61" y="726" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="start">Rank only aligned 20-session windows. Attach the source dates and links to both series.</text>
+<text x="61" y="753" fill="#f0f6ff" font-size="18" font-weight="400" text-anchor="start">The browser renders the report. Unrequested branches contribute no metrics.</text>
+</svg>
