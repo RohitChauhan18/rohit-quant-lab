@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id),cash=x=>'₹'+x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=x=>(x>0?'+':'')+(x*100).toFixed(2)+'%',color=x=>x>=0?'up':'down';
+let saved=new Set(),onlySaved=false;
 const stocks=historyData.assets.map(({rows,...x},i)=>({...x,index:i<2,dates:rows.map(r=>r[0]),p:rows.map(r=>r[4]),rows}));
 function go(page){
  document.body.dataset.page=page;
@@ -79,23 +80,24 @@ function render(){
      $('backend').textContent='FastAPI · '+(r.headers.get('X-Cache')==='HIT'?'Cached forecast':'Server forecast');
    }).catch(()=>{if(serial===requestId)$('backend').textContent='API unavailable · Browser forecast'})
  }else $('backend').textContent='Browser forecast';
- explorer();indices();
+ explorer();indices();window.updateStar?.();
  resetResearch()
 }
 $('ticker').onchange=e=>{idx=+e.target.value;span=63;render();go("overview")};
 for(let q of ['Trend','RSI','Risk','Forecast','Compare']){let b=document.createElement('button');b.className='hint';b.textContent=q;b.onclick=()=>askResearch(q,false);$('ideas').append(b)}
-document.querySelector('form').onsubmit=e=>{e.preventDefault();askResearch($('ask').value,true);$('ask').value=''};
+document.querySelector('#research form').onsubmit=e=>{e.preventDefault();askResearch($('ask').value,true);$('ask').value=''};
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2000000)throw Error('Maximum size is 2 MB.');let rows=parseCSV(await f.text());stocks[historyData.assets.length]={symbol:'CSV',name:f.name,dates:rows.map(r=>r[0]),p:rows.map(r=>r[1])};idx=historyData.assets.length;span=63;$('notice').textContent='';render();go('overview')}catch(err){$('notice').textContent=err.message}e.target.value=''};
 function explorer(){
  const q=$('find').value.trim().toLowerCase();
  const buttons=[];
  stocks.forEach((s,i)=>{
+ if(onlySaved&&!saved.has(s.symbol))return;
  if(!(s.symbol+' '+s.name).toLowerCase().includes(q))return;
  const b=document.createElement('button');b.className='stock '+(idx===i?'active':'');
  b.innerHTML='<span><b>'+s.symbol+'</b><br><small>'+(s.index?'Demo index':s.rows?'Simulated':'Imported')+'</small></span>'+plot(s.p.slice(-25),true)+'<span>'+format(s.p.at(-1),s)+'<br><small class="'+color(ret(s.p))+'">'+pct(ret(s.p))+'</small></span>';
  b.onclick=()=>choose(i);buttons.push(b)
  });
- $('list').replaceChildren(...buttons);if(!buttons.length)$('list').textContent='No match in this snapshot. Import a CSV to study another symbol.'
+ $('list').replaceChildren(...buttons);if(!buttons.length)$('list').textContent=onlySaved?'No saved matches. Select a symbol and tap its star.':'No match in this snapshot. Import a CSV to study another symbol.'
 }
 $('find').oninput=explorer;
 function indices(){

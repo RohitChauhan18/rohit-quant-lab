@@ -14,3 +14,5 @@ __pycache__/
 *.log
 .openai/
 private/
+node_modules/
+screenshots/

@@ -80,3 +80,28 @@ def test_fixture_provenance():
     from generate import build
     assert (DIST / "synthetic.js").read_bytes() == build().encode()
     assert not (DIST / "history.js").exists()
+
+def test_accounts(tmp_path):
+    from secrets import token_hex
+    db = os.getenv("TEST_DATABASE_URL", "sqlite:///"+str(tmp_path/"accounts.db"))
+    alice = {"username": "u"+token_hex(5), "password": token_hex(16)}
+    bob = dict(alice, username="b"+token_hex(5))
+    with TestClient(create_app(db)) as client:
+        assert client.get("/api/watchlist").status_code == 401
+        assert client.post("/api/account/register", json=alice).status_code == 403
+        client.headers.update({"X-Quant-Lab": "1"})
+        registered = client.post("/api/account/register", json=alice)
+        assert registered.status_code == 200
+        assert "HttpOnly" in registered.headers["set-cookie"]
+        assert "no-store" in registered.headers["cache-control"]
+        assert client.post("/api/account/register", json=alice).status_code == 409
+        for _ in range(2):
+            assert client.put("/api/watchlist/CED-X").json()["symbols"] == ["CED-X"]
+        assert client.put("/api/watchlist/CSV").status_code == 404
+        client.delete("/api/session")
+        assert client.put("/api/watchlist/CED-X").status_code == 401
+        assert client.post("/api/account/register",json=bob).json()["symbols"] == []
+        client.delete("/api/session")
+        assert client.post("/api/account/login",json=dict(alice,password=token_hex(16))).status_code == 401
+        assert client.post("/api/account/login",json=alice).json()["symbols"] == ["CED-X"]
+        assert client.delete("/api/watchlist/CED-X").json()["symbols"] == []

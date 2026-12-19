@@ -1,7 +1,7 @@
 services:
   api:
     build: .
-    ports: ["127.0.0.1:8765:8000"]
+    ports: ["127.0.0.1:8776:8000"]
     environment:
       DATABASE_URL: postgresql+psycopg://quantlab:${POSTGRES_PASSWORD:?Set a random hexadecimal POSTGRES_PASSWORD}@db:5432/quantlab
       REDIS_URL: redis://cache:6379/0

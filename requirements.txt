@@ -4,3 +4,4 @@ psycopg[binary]==3.3.10
 redis==8.2.1
 SQLAlchemy==2.1.10
 langgraph==1.2.24
+argon2-cffi==25.1.0

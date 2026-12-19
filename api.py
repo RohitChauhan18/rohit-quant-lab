@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 
+from accounts import tables, register_accounts
 from agents import Question, build_graph
 from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.responses import HTMLResponse
@@ -13,6 +14,7 @@ from sqlalchemy import create_engine, Column, MetaData, Table, String, JSON, sel
 
 DIST = Path(__file__).resolve().parent / "dist"
 metadata = MetaData()
+account_schema = tables(metadata)
 series = Table("price_series", metadata,
                Column("snapshot", String(64), primary_key=True),
                Column("symbol", String(32), primary_key=True),
@@ -74,6 +76,15 @@ def create_app(database=None, cache=None):
             cache.close()
 
     app = FastAPI(title="Quant Lab Research API", version="0.3.0", lifespan=lifespan)
+
+    register_accounts(app, engine, account_schema, symbols)
+
+    @app.middleware("http")
+    async def private_responses(request, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
 
     def fetch(symbol):
         with engine.connect() as conn:

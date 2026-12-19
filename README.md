@@ -18,7 +18,7 @@ Visit http://127.0.0.1:8775 and try “Compare CED-X and ORB-X on risk” or “
 
 ## Architecture
 
-The browser reads the simulated candles and can calculate forecasts independently. FastAPI stores the same versioned fixtures in SQLite or PostgreSQL. Redis optionally caches forecasts by dataset, symbol and horizon. Interactive API documentation is at /docs. For Docker Compose, set POSTGRES_PASSWORD to a strong random hexadecimal string in the environment and run docker compose up --build. That configuration uses port 8765 and does not include Ollama.
+The browser reads the simulated candles and can calculate forecasts independently. FastAPI stores the same versioned fixtures in SQLite or PostgreSQL. Redis optionally caches forecasts by dataset, symbol and horizon. Interactive API documentation is at /docs. For Docker Compose, set POSTGRES_PASSWORD to a strong random hexadecimal string in the environment and run docker compose up --build. That configuration uses port 8776 and does not include Ollama.
 
 ## Data boundary
 
